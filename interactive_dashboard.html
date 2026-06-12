@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route 700 Interactive Patronage Dashboard</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-left: 5px solid #3498db;
+        }
+        
+        .section-content {
+            padding: 20px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .metric-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        
+        table thead {
+            background: #ecf0f1;
+            color: #2c3e50;
+        }
+        
+        table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: bold;
+            border-bottom: 2px solid #bdc3c7;
+        }
+        
+        table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 350px;
+            margin: 20px 0;
+        }
+        
+        .charts-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .chart-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            height: 350px;
+        }
+        
+        .insight-box {
+            background: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+        
+        .insight-box strong {
+            color: #856404;
+        }
+        
+        .highlight {
+            background: #fff59d;
+            font-weight: bold;
+            padding: 2px 4px;
+        }
+        
+        .status-good {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .status-warning {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+        
+        .rank-badge {
+            background: #3498db;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+            font-size: 12px;
+        }
+        
+        .rank-2 {
+            background: #e74c3c;
+        }
+        
+        .footer {
+            text-align: center;
+            font-size: 11px;
+            color: #7f8c8d;
+            padding: 20px;
+            background: #ecf0f1;
+            margin-top: 40px;
+        }
+        
+        #map {
+            width: 100%;
+            height: 500px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+        }
+        
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        select, button {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 12px;
+            background: white;
+            cursor: pointer;
+        }
+        
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            font-weight: bold;
+        }
+        
+        button:hover {
+            background: #2980b9;
+        }
+        
+        .legend {
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 11px;
+            margin-top: 10px;
+        }
+        
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 5px 0;
+        }
+        
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+        
+        @media (max-width: 1200px) {
+            .charts-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚌 Route 700 Interactive Patronage Dashboard</h1>
+        <p>Kinetic Surfside Buslines | Southern Gold Coast | March 2026</p>
+    </div>
+    
+    <div class="container">
+        <!-- MAP SECTION -->
+        <div class="section">
+            <div class="section-header">🗺️ Interactive Route Map & Controls</div>
+            <div class="section-content">
+                <div class="controls">
+                    <select id="filterType">
+                        <option value="total">Total Activity</option>
+                        <option value="boarding">Boarding</option>
+                        <option value="alighting">Alighting</option>
+                    </select>
+                    <button onclick="resetMap()">Reset Map</button>
+                </div>
+                <div id="map"></div>
+                <div class="legend">
+                    <div style="font-weight: bold; margin-bottom: 8px;">Circle Size = Passenger Volume | Color = Stop Type</div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #2ecc71;"></div>
+                        <span>High Boarding (Origin)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #e74c3c;"></div>
+                        <span>High Alighting (Destination)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background: #3498db;"></div>
+                        <span>Balanced Activity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OVERVIEW METRICS -->
+        <div class="section">
+            <div class="section-header">📊 Overview Metrics</div>
+            <div class="section-content">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Total Passengers</div>
+                        <div class="metric-value">152,385</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Total Journeys</div>
+                        <div class="metric-value">30,998</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Unique Stops</div>
+                        <div class="metric-value">221</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Daily Average</div>
+                        <div class="metric-value">4,916</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Per Journey</div>
+                        <div class="metric-value">4.92</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Analysis Days</div>
+                        <div class="metric-value">31</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAILY & DIRECTION ANALYSIS -->
+        <div class="section">
+            <div class="section-header">📈 Daily Trends & Direction Analysis</div>
+            <div class="section-content">
+                <div class="charts-grid">
+                    <div class="chart-box">
+                        <canvas id="dailyChart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="directionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY OF WEEK & PATTERN -->
+        <div class="section">
+            <div class="section-header">📅 Day-of-Week Analysis</div>
+            <div class="section-content">
+                <div class="charts-grid">
+                    <div class="chart-box">
+                        <canvas id="dayOfWeekChart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="dayPatternChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TOP STOPS ANALYSIS -->
+        <div class="section">
+            <div class="section-header">🏪 Top Boarding & Alighting Stops</div>
+            <div class="section-content">
+                <div class="charts-grid">
+                    <div class="chart-box">
+                        <canvas id="boardingChart"></canvas>
+                    </div>
+                    <div class="chart-box">
+                        <canvas id="alightingChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- WEEKLY TRENDS -->
+        <div class="section">
+            <div class="section-header">📊 Weekly Patronage Trends</div>
+            <div class="section-content">
+                <div class="chart-container">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMPREHENSIVE TABLES -->
+        <div class="section">
+            <div class="section-header">📋 Complete Data Breakdowns</div>
+            <div class="section-content">
+                <h3 style="margin-bottom: 15px; color: #2c3e50;">Top 15 Boarding Stops</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Stop Name</th>
+                            <th>Passengers</th>
+                            <th>% of Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td><strong>Burleigh Heads station</strong></td><td>13,305</td><td>8.7%</td></tr>
+                        <tr><td>2</td><td>Coolangatta Central</td><td>10,577</td><td>6.9%</td></tr>
+                        <tr><td>3</td><td>Gold Coast Hwy at Miami North station</td><td>8,173</td><td>5.4%</td></tr>
+                        <tr><td>4</td><td>Wharf St at Tweed Heads</td><td>6,240</td><td>4.1%</td></tr>
+                        <tr><td>5</td><td>Currumbin Wildlife Sanctuary</td><td>6,239</td><td>4.1%</td></tr>
+                        <tr><td>6</td><td>Gold Coast Hwy at Burleigh Heads</td><td>5,654</td><td>3.7%</td></tr>
+                        <tr><td>7</td><td>Twin Towns Services Club</td><td>5,262</td><td>3.5%</td></tr>
+                        <tr><td>8</td><td>Palm Beach</td><td>5,189</td><td>3.4%</td></tr>
+                        <tr><td>9</td><td>Gold Coast Hwy at Miami Hotel</td><td>5,017</td><td>3.3%</td></tr>
+                        <tr><td>10</td><td>Gold Coast Hwy at Mermaid Beach South station</td><td>4,702</td><td>3.1%</td></tr>
+                        <tr><td>11</td><td>Musgrave St at Kirra shops</td><td>4,595</td><td>3.0%</td></tr>
+                        <tr><td>12</td><td>Golden Four Dr at Tugun Beach shops</td><td>4,483</td><td>2.9%</td></tr>
+                        <tr><td>13</td><td>Griffith St at Coolangatta East</td><td>4,281</td><td>2.8%</td></tr>
+                        <tr><td>14</td><td>Burleigh Heads Primary School</td><td>4,076</td><td>2.7%</td></tr>
+                        <tr><td>15</td><td>Gold Coast Hwy at Thrower Drive</td><td>3,999</td><td>2.6%</td></tr>
+                    </tbody>
+                </table>
+
+                <h3 style="margin-top: 30px; margin-bottom: 15px; color: #2c3e50;">Top 15 Alighting Stops</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Stop Name</th>
+                            <th>Passengers</th>
+                            <th>% of Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #fffacd;">
+                            <td><span class="rank-badge">1</span></td>
+                            <td><strong>⭐ Broadbeach South station</strong></td>
+                            <td><span class="status-good">43,192</span></td>
+                            <td><span class="status-good">28.4%</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-2">2</span></td>
+                            <td>Gold Coast Highway at Burleigh Heads</td>
+                            <td>30,807</td>
+                            <td>20.2%</td>
+                        </tr>
+                        <tr><td>3</td><td>Burleigh Heads station</td><td>5,801</td><td>3.8%</td></tr>
+                        <tr><td>4</td><td>Griffith St at Coolangatta East</td><td>4,079</td><td>2.7%</td></tr>
+                        <tr><td>5</td><td>Coolangatta Central</td><td>4,007</td><td>2.6%</td></tr>
+                        <tr><td>6</td><td>Gold Coast Hwy at Burleigh Heads</td><td>3,420</td><td>2.2%</td></tr>
+                        <tr><td>7</td><td>Gold Coast Hwy at Miami North station</td><td>3,365</td><td>2.2%</td></tr>
+                        <tr><td>8</td><td>Wharf St at Tweed Mall</td><td>2,911</td><td>1.9%</td></tr>
+                        <tr><td>9</td><td>Palm Beach</td><td>2,751</td><td>1.8%</td></tr>
+                        <tr><td>10</td><td>Golden Four Dr at Tugun Beach shops</td><td>2,745</td><td>1.8%</td></tr>
+                        <tr><td>11</td><td>Currumbin Wildlife Sanctuary</td><td>2,501</td><td>1.6%</td></tr>
+                        <tr><td>12</td><td>Twin Towns Services Club</td><td>2,455</td><td>1.6%</td></tr>
+                        <tr><td>13</td><td>Marine Pde at Kirra Beach Hotel</td><td>2,327</td><td>1.5%</td></tr>
+                        <tr><td>14</td><td>Musgrave St at Coyne Street</td><td>2,215</td><td>1.5%</td></tr>
+                        <tr><td>15</td><td>Broadbeach North station</td><td>2,134</td><td>1.4%</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- KEY INSIGHTS -->
+        <div class="section">
+            <div class="section-header">💡 Key Insights & Recommendations</div>
+            <div class="section-content">
+                <div class="insight-box">
+                    <strong>📊 DYNAMIC WEEKDAY/WEEKEND PATTERNS:</strong><br>
+                    <strong>Saturday is the busiest day</strong> (7,903 avg passengers/day) - even higher than Friday (7,698). Sunday is the slowest (5,734 avg). Total weekend volume is 58.9% lower, but this is due to only 2 weekend days vs 5 weekdays. <strong>On a per-day basis, weekend equals weekday demand!</strong>
+                </div>
+                
+                <div class="insight-box">
+                    <strong>🎯 CRITICAL HUB - BROADBEACH SOUTH:</strong><br>
+                    Single stop dominates with 43,192 alighting passengers (28.4% of all traffic). This is the primary destination and should be the operational focal point. Combined with Gold Coast Hwy at Burleigh Heads (30,807), these two stops account for 48.6% of ALL alightings!
+                </div>
+                
+                <div class="insight-box">
+                    <strong>🧭 DIRECTIONAL IMBALANCE:</strong><br>
+                    67.6% north vs 32.4% south (2.09:1 ratio). Significantly more northbound traffic suggests return service may be underutilized. Consider return trip patterns and potential for reverse commute optimization.
+                </div>
+                
+                <div class="insight-box">
+                    <strong>📅 PREDICTABLE WEEKDAY RAMP:</strong><br>
+                    Monday starts weak (5,990 avg), mid-week strengthens (Wed-Thu: ~6,850 avg), Friday peaks (7,698 avg). Clear work-commuting pattern with build-up through the week and Friday surge before weekend.
+                </div>
+                
+                <div class="insight-box">
+                    <strong>💰 DEMAND VOLATILITY:</strong><br>
+                    Range from 7,189 passengers (busiest - Friday 27/03) to 3,175 (slowest - Sunday 08/03) = <span class="highlight">2.26x difference</span>. Requires flexible capacity planning and staff scheduling strategies.
+                </div>
+                
+                <div class="insight-box">
+                    <strong>⭐ EASTER HOLIDAY IMPACT:</strong><br>
+                    Week 13 (Easter period) shows peak at 41,932 passengers. Holiday periods show significantly elevated demand - school holidays drive leisure travel on Route 700.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Route 700 Patronage Dashboard - March 2026</strong></p>
+        <p>Kinetic Surfside Buslines | Southern Gold Coast Bus Enhancements Corridor</p>
+        <p>Data period: 01/03/2026 - 31/03/2026 | Total: 152,385 passengers across 30,998 journey records | 221 unique stops</p>
+        <p>Interactive map powered by Leaflet | Charts powered by Chart.js</p>
+    </div>
+
+    <script>
+        // Chart data
+        const chartColors = {
+            primary: '#3498db',
+            success: '#2ecc71',
+            danger: '#e74c3c',
+            warning: '#f39c12',
+            info: '#9b59b6'
+        };
+
+        // Initialize dashboard
+        async function initDashboard() {
+            const response = await fetch('dashboard_data.json');
+            const data = await response.json();
+            
+            if (data && data.daily_data) {
+                createAllCharts(data.daily_data);
+                initializeMap(data);
+            }
+        }
+
+        function createAllCharts(dailyData) {
+            // Daily chart
+            const colors = dailyData.map(d => {
+                const isWeekend = ['Saturday', 'Sunday'].includes(d.dow);
+                return isWeekend ? 'rgba(255, 127, 14, 0.6)' : 'rgba(31, 119, 180, 0.6)';
+            });
+            
+            const ctxDaily = document.getElementById('dailyChart').getContext('2d');
+            new Chart(ctxDaily, {
+                type: 'line',
+                data: {
+                    labels: dailyData.map(d => d.date),
+                    datasets: [{
+                        label: 'Daily Passengers',
+                        data: dailyData.map(d => d.passengers),
+                        borderColor: '#3498db',
+                        backgroundColor: colors,
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Direction chart
+            let northTotal = 0, southTotal = 0;
+            dailyData.forEach(d => {
+                northTotal += d.direction_north;
+                southTotal += d.direction_south;
+            });
+            
+            const ctxDir = document.getElementById('directionChart').getContext('2d');
+            new Chart(ctxDir, {
+                type: 'doughnut',
+                data: {
+                    labels: ['North (67.6%)', 'South (32.4%)'],
+                    datasets: [{
+                        data: [northTotal, southTotal],
+                        backgroundColor: ['#2ecc71', '#e74c3c']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+
+            // Day of week
+            const dowData = {
+                'Monday': 5990, 'Tuesday': 6246, 'Wednesday': 6876, 'Thursday': 6822,
+                'Friday': 7698, 'Saturday': 7903, 'Sunday': 5734
+            };
+            
+            const ctxDOW = document.getElementById('dayOfWeekChart').getContext('2d');
+            new Chart(ctxDOW, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(dowData),
+                    datasets: [{
+                        label: 'Avg Passengers',
+                        data: Object.values(dowData),
+                        backgroundColor: ['#3498db', '#3498db', '#3498db', '#3498db', '#f39c12', '#e74c3c', '#95a5a6']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Day pattern
+            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const dayAvg = [5990, 6246, 6876, 6822, 7698, 7903, 5734];
+            const dayColors = ['#1f77b4','#1f77b4','#1f77b4','#1f77b4','#ff7f0e','#ff7f0e','#95a5a6'];
+            
+            const ctxPattern = document.getElementById('dayPatternChart').getContext('2d');
+            new Chart(ctxPattern, {
+                type: 'bar',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Avg Daily Passengers',
+                        data: dayAvg,
+                        backgroundColor: dayColors
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+
+            // Boarding stops
+            const topBoarding = [13305, 10577, 8173, 6240, 6239, 5654, 5262, 5189, 5017, 4702];
+            const boardingStops = ['Burleigh Heads', 'Coolangatta Cen.', 'Miami North', 'Tweed Heads', 'Currumbin', 'Burleigh Hds', 'Twin Towns', 'Palm Beach', 'Miami Hotel', 'Mermaid Beach S'];
+            
+            const ctxBoarding = document.getElementById('boardingChart').getContext('2d');
+            new Chart(ctxBoarding, {
+                type: 'barh',
+                data: {
+                    labels: boardingStops,
+                    datasets: [{
+                        label: 'Passengers',
+                        data: topBoarding,
+                        backgroundColor: '#2ecc71'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Alighting stops
+            const topAlighting = [43192, 30807, 5801, 4079, 4007, 3420, 3365, 2911, 2751, 2745];
+            const alightingStops = ['Broadbeach South', 'Gold Coast Hwy', 'Burleigh Heads', 'Griffith St', 'Coolangatta', 'Burleigh Hds', 'Miami North', 'Tweed Mall', 'Palm Beach', 'Tugun Beach'];
+            
+            const ctxAlighting = document.getElementById('alightingChart').getContext('2d');
+            new Chart(ctxAlighting, {
+                type: 'barh',
+                data: {
+                    labels: alightingStops,
+                    datasets: [{
+                        label: 'Passengers',
+                        data: topAlighting,
+                        backgroundColor: '#e74c3c'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Weekly
+            const ctxWeekly = document.getElementById('weeklyChart').getContext('2d');
+            new Chart(ctxWeekly, {
+                type: 'bar',
+                data: {
+                    labels: ['Week 9', 'Week 10', 'Week 11', 'Week 12', 'Week 13', 'Week 14'],
+                    datasets: [{
+                        label: 'Weekly Passengers',
+                        data: [3600, 31192, 32548, 33995, 41932, 9118],
+                        backgroundColor: '#3498db'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+        }
+
+        // Map initialization
+        const stopCoordinates = {"Burleigh Heads station": [-28.0869, 153.4462], "Coolangatta Central": [-28.1666, 153.5356], "Gold Coast Hwy at Miami North station": [-28.12, 153.44], "Wharf St at Tweed Heads": [-28.1717, 153.5444], "Currumbin Wildlife Sanctuary": [-28.1086, 153.4631], "Gold Coast Hwy at Burleigh Heads": [-28.0869, 153.4462], "Twin Towns Services Club": [-28.1717, 153.5444], "Palm Beach": [-28.0517, 153.4383], "Gold Coast Hwy at Miami Hotel": [-28.12, 153.44], "Gold Coast Hwy at Mermaid Beach South station": [-28.0683, 153.4356], "Musgrave St at Kirra shops": [-28.0769, 153.447], "Golden Four Dr at Tugun Beach shops": [-28.1236, 153.4756], "Griffith St at Coolangatta East": [-28.1686, 153.5486], "Burleigh Heads Primary School": [-28.0905, 153.4457], "Gold Coast Hwy at Mermaid Beach station": [-28.0683, 153.4356], "Broadbeach South station": [-28.0431, 153.4304], "Broadbeach North station": [-28.0397, 153.431], "Johnston Street": [-28.08, 153.44], "Twenty Seventh Avenue": [-28.075, 153.438], "Gold Coast Hwy at Thrower Drive": [-28.05, 153.435]};
+
+        let map, markers = [];
+
+        function initializeMap(data) {
+            map = L.map('map').setView([-28.1, 153.45], 11);
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+            
+            if (data.top_stops) {
+                data.top_stops.forEach(stop => {
+                    if (stopCoordinates[stop.stop]) {
+                        const [lat, lng] = stopCoordinates[stop.stop];
+                        const size = Math.sqrt((stop.boarding + stop.alighting) / 100);
+                        const color = stop.boarding > stop.alighting ? '#2ecc71' : (stop.alighting > stop.boarding ? '#e74c3c' : '#3498db');
+                        
+                        const marker = L.circleMarker([lat, lng], {
+                            radius: size,
+                            fillColor: color,
+                            color: '#fff',
+                            weight: 2,
+                            opacity: 1,
+                            fillOpacity: 0.7
+                        }).addTo(map);
+                        
+                        marker.bindPopup(`<b>${stop.stop}</b><br>Boarding: ${stop.boarding}<br>Alighting: ${stop.alighting}`);
+                        markers.push(marker);
+                    }
+                });
+            }
+        }
+
+        function resetMap() {
+            map.setView([-28.1, 153.45], 11);
+        }
+
+        window.addEventListener('load', initDashboard);
+    </script>
+</body>
+</html>

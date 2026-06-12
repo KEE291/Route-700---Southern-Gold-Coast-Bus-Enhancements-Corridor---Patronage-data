@@ -1,0 +1,169 @@
+
+============================================================
+MARCH 2026 PATRONAGE SUMMARY - ROUTE 700
+Kinetic Surfside Buslines
+============================================================
+Total Passengers:                   152,385
+Total Journey Records:               30,998
+Average per Journey:                   4.92
+Unique Days:                             31
+Average per Day:                      4,916
+============================================================
+
+============================================================
+WEEKDAY vs WEEKEND COMPARISON
+============================================================
+Average Weekday (M-F):                4,865 passengers/day
+Average Weekend (Sat-Sun):            5,040 passengers/day
+Difference:                            -175 passengers/day
+Weekday Premium:                      -3.5%
+============================================================
+
+PATRONAGE BY DAY OF WEEK:
+Monday      :      4,422 passengers/day (n=5 days)
+Tuesday     :      4,513 passengers/day (n=5 days)
+Wednesday   :      4,967 passengers/day (n=4 days)
+Thursday    :      4,896 passengers/day (n=4 days)
+Friday      :      5,724 passengers/day (n=4 days)
+Saturday    :      6,078 passengers/day (n=4 days)
+Sunday      :      4,210 passengers/day (n=5 days)
+
+============================================================
+TUESDAY-THURSDAY vs MON/FRI (Weekdays only)
+============================================================
+Average Tue-Thu:                      4,771 passengers/day
+Average Mon & Fri:                    5,001 passengers/day
+Difference:                            -230 passengers/day
+Tue-Thu Premium:                      -4.6%
+============================================================
+
+================================================================================
+TOP 15 BOARDING STOPS
+================================================================================
+ 1. Burleigh Heads station                            13,305 passengers
+ 2. Coolangatta Central                               10,577 passengers
+ 3. Gold Coast Hwy at Miami North station              8,173 passengers
+ 4. Wharf St at Tweed Heads                            6,240 passengers
+ 5. Currumbin Wildlife Sanctuary                       6,239 passengers
+ 6. Gold Coast Hwy at Burleigh Heads                   5,654 passengers
+ 7. Twin Towns Services Club                           5,262 passengers
+ 8. Palm Beach                                         5,189 passengers
+ 9. Gold Coast Hwy at Miami Hotel                      5,017 passengers
+10. Gold Coast Hwy at Mermaid Beach South station      4,702 passengers
+11. Musgrave St at Kirra shops                         4,398 passengers
+12. Golden Four Dr at Tugun Beach shops                4,206 passengers
+13. Griffith St at Coolangatta East                    3,774 passengers
+14. Burleigh Heads Primary School                      3,612 passengers
+15. Gold Coast Hwy at Mermaid Beach station            3,452 passengers
+
+================================================================================
+TOP 15 ALIGHTING STOPS
+================================================================================
+ 1. Broadbeach South station                          43,192 passengers
+ 2. Unknown                                           30,807 passengers
+ 3. Burleigh Heads station                             5,801 passengers
+ 4. Griffith St at Coolangatta East                    4,079 passengers
+ 5. Coolangatta Central                                4,007 passengers
+ 6. Gold Coast Hwy at Burleigh Heads                   3,420 passengers
+ 7. Gold Coast Hwy at Miami North station              3,365 passengers
+ 8. Wharf St at Tweed Mall                             2,911 passengers
+ 9. Palm Beach                                         2,751 passengers
+10. Golden Four Dr at Tugun Beach shops                2,745 passengers
+11. Currumbin Wildlife Sanctuary                       2,501 passengers
+12. Musgrave St at Kirra shops                         2,464 passengers
+13. Musgrave St at Coyne Street                        2,445 passengers
+14. McLean St at Queen Elizabeth Park                  2,428 passengers
+15. Gold Coast Hwy at Mermaid Beach station            2,272 passengers
+
+============================================================
+DIRECTION ANALYSIS
+============================================================
+North     :      103,034 passengers ( 67.6%)
+South     :       49,351 passengers ( 32.4%)
+
+====================================================================================================
+TOP 20 ORIGIN-DESTINATION PAIRS (Route Segments)
+====================================================================================================
+Rank  Boarding Stop                            Alighting Stop                           Passengers
+----------------------------------------------------------------------------------------------------
+1     Burleigh Heads station                   Broadbeach South station                      8,179
+2     Gold Coast Hwy at Miami North station    Broadbeach South station                      4,017
+3     Gold Coast Hwy at Miami Hotel            Broadbeach South station                      3,242
+4     Currumbin Wildlife Sanctuary             Broadbeach South station                      2,953
+5     Coolangatta Central                      Unknown                                       2,576
+6     Gold Coast Hwy at Mermaid Beach South station Broadbeach South station                      2,311
+7     Burleigh Heads Primary School            Broadbeach South station                      2,145
+8     Gold Coast Hwy at Thrower Drive          Unknown                                       2,077
+9     Gold Coast Hwy at Miami North station    Unknown                                       1,951
+10    Wharf St at Tweed Heads                  Unknown                                       1,923
+11    Burleigh Heads station                   Unknown                                       1,830
+12    Gold Coast Hwy at Miami station          Broadbeach South station                      1,728
+13    Coolangatta Central                      Broadbeach South station                      1,615
+14    Gold Coast Hwy at Anzac Pde CLOSED       Broadbeach South station                      1,340
+15    Wharf St at Tweed Heads                  Broadbeach South station                      1,301
+16    Twin Towns Services Club                 Broadbeach South station                      1,229
+17    Gold Coast Hwy at Burleigh Heads         Unknown                                       1,090
+18    Palm Beach                               Unknown                                       1,068
+19    Twin Towns Services Club                 Unknown                                       1,027
+20    Palm Beach                               Broadbeach South station                      1,019
+
+============================================================
+WEEKLY PATRONAGE SUMMARY
+============================================================
+Week 9 :      3,600 passengers
+Week 10:     31,192 passengers
+Week 11:     32,548 passengers
+Week 12:     33,995 passengers
+Week 13:     41,932 passengers
+Week 14:      9,118 passengers
+------------------------------------------------------------
+Average:      25,398 passengers
+
+====================================================================================================
+TOP 30 STOPS BY TOTAL ACTIVITY (Boarding + Alighting)
+====================================================================================================
+Stop Name                                              Boarding    Alighting        Total
+----------------------------------------------------------------------------------------------------
+Broadbeach South station                                  1,735       43,192       44,927
+Unknown                                                      49       30,807       30,856
+Burleigh Heads station                                   13,305        5,801       19,106
+Coolangatta Central                                      10,577        4,007       14,584
+Gold Coast Hwy at Miami North station                     8,173        3,365       11,538
+Gold Coast Hwy at Burleigh Heads                          5,654        3,420        9,074
+Currumbin Wildlife Sanctuary                              6,239        2,501        8,740
+Palm Beach                                                5,189        2,751        7,940
+Griffith St at Coolangatta East                           3,774        4,079        7,853
+Golden Four Dr at Tugun Beach shops                       4,206        2,745        6,951
+Gold Coast Hwy at Miami Hotel                             5,017        1,933        6,950
+Musgrave St at Kirra shops                                4,398        2,464        6,862
+Gold Coast Hwy at Mermaid Beach South station             4,702        2,036        6,738
+Wharf St at Tweed Heads                                   6,240          361        6,601
+Gold Coast Hwy at Mermaid Beach station                   3,452        2,272        5,724
+Musgrave St at Coyne Street                               3,160        2,445        5,605
+Twin Towns Services Club                                  5,262          315        5,577
+Gold Coast Hwy at Miami station                           3,346        1,185        4,531
+Burleigh Heads Primary School                             3,612          503        4,115
+Golden Four Dr at North Kirra Beach                       2,157        1,930        4,087
+Gold Coast Hwy at Nobby Beach station                     3,317          770        4,087
+Gold Coast Hwy at Palm Beach Police Station               2,926        1,147        4,073
+Gold Coast Hwy at Thrower Drive                           3,035        1,015        4,050
+Nineteenth Avenue                                         2,488        1,375        3,863
+Gold Coast Hwy at Anzac Pde CLOSED                        2,273        1,061        3,334
+Gold Coast Hwy at Tallebudgera Tourist Park               2,238        1,094        3,332
+Marine Pde at Kirra Beach                                 1,706        1,587        3,293
+Marine Pde at Kirra Beach Hotel                           2,486          796        3,282
+Golden Four Dr at George Street                           1,788        1,428        3,216
+Twenty Seventh Avenue                                     2,136        1,041        3,177
+
+Total unique stops: 221
+
+============================================================
+BUSIEST AND SLOWEST DAYS
+============================================================
+Busiest Day:  27/03/2026 (Friday) - 7,189 passengers
+Slowest Day:  08/03/2026 (Sunday) - 3,175 passengers
+
+============================================================
+Analysis Complete!
+============================================================
+

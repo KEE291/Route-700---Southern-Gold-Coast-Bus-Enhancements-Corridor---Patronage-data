@@ -1,0 +1,595 @@
+{
+  "metadata": {
+    "title": "Route 700 Patronage Dashboard - March 2026",
+    "operator": "Kinetic Surfside Buslines",
+    "period_start": "01/03/2026",
+    "period_end": "31/03/2026",
+    "total_passengers": 152385.0,
+    "total_journeys": 30998,
+    "unique_days": 31,
+    "unique_stops": 221
+  },
+  "daily_data": [
+    {
+      "date": "01/03/2026",
+      "dow": "Sunday",
+      "passengers": 3600,
+      "direction_north": 2491,
+      "direction_south": 1109
+    },
+    {
+      "date": "02/03/2026",
+      "dow": "Monday",
+      "passengers": 3708,
+      "direction_north": 2630,
+      "direction_south": 1078
+    },
+    {
+      "date": "03/03/2026",
+      "dow": "Tuesday",
+      "passengers": 4190,
+      "direction_north": 2914,
+      "direction_south": 1276
+    },
+    {
+      "date": "04/03/2026",
+      "dow": "Wednesday",
+      "passengers": 4729,
+      "direction_north": 3294,
+      "direction_south": 1435
+    },
+    {
+      "date": "05/03/2026",
+      "dow": "Thursday",
+      "passengers": 4378,
+      "direction_north": 2887,
+      "direction_south": 1491
+    },
+    {
+      "date": "06/03/2026",
+      "dow": "Friday",
+      "passengers": 5285,
+      "direction_north": 3645,
+      "direction_south": 1640
+    },
+    {
+      "date": "07/03/2026",
+      "dow": "Saturday",
+      "passengers": 5727,
+      "direction_north": 3980,
+      "direction_south": 1747
+    },
+    {
+      "date": "08/03/2026",
+      "dow": "Sunday",
+      "passengers": 3175,
+      "direction_north": 2264,
+      "direction_south": 911
+    },
+    {
+      "date": "09/03/2026",
+      "dow": "Monday",
+      "passengers": 3926,
+      "direction_north": 2616,
+      "direction_south": 1310
+    },
+    {
+      "date": "10/03/2026",
+      "dow": "Tuesday",
+      "passengers": 4764,
+      "direction_north": 3275,
+      "direction_south": 1489
+    },
+    {
+      "date": "11/03/2026",
+      "dow": "Wednesday",
+      "passengers": 4974,
+      "direction_north": 3556,
+      "direction_south": 1418
+    },
+    {
+      "date": "12/03/2026",
+      "dow": "Thursday",
+      "passengers": 4856,
+      "direction_north": 3274,
+      "direction_south": 1582
+    },
+    {
+      "date": "13/03/2026",
+      "dow": "Friday",
+      "passengers": 4505,
+      "direction_north": 2882,
+      "direction_south": 1623
+    },
+    {
+      "date": "14/03/2026",
+      "dow": "Saturday",
+      "passengers": 5590,
+      "direction_north": 3933,
+      "direction_south": 1657
+    },
+    {
+      "date": "15/03/2026",
+      "dow": "Sunday",
+      "passengers": 3933,
+      "direction_north": 2773,
+      "direction_south": 1160
+    },
+    {
+      "date": "16/03/2026",
+      "dow": "Monday",
+      "passengers": 4205,
+      "direction_north": 2984,
+      "direction_south": 1221
+    },
+    {
+      "date": "17/03/2026",
+      "dow": "Tuesday",
+      "passengers": 4593,
+      "direction_north": 3254,
+      "direction_south": 1339
+    },
+    {
+      "date": "18/03/2026",
+      "dow": "Wednesday",
+      "passengers": 4223,
+      "direction_north": 3042,
+      "direction_south": 1181
+    },
+    {
+      "date": "19/03/2026",
+      "dow": "Thursday",
+      "passengers": 4439,
+      "direction_north": 3095,
+      "direction_south": 1344
+    },
+    {
+      "date": "20/03/2026",
+      "dow": "Friday",
+      "passengers": 5917,
+      "direction_north": 3915,
+      "direction_south": 2002
+    },
+    {
+      "date": "21/03/2026",
+      "dow": "Saturday",
+      "passengers": 5805,
+      "direction_north": 3915,
+      "direction_south": 1890
+    },
+    {
+      "date": "22/03/2026",
+      "dow": "Sunday",
+      "passengers": 4813,
+      "direction_north": 3198,
+      "direction_south": 1615
+    },
+    {
+      "date": "23/03/2026",
+      "dow": "Monday",
+      "passengers": 5067,
+      "direction_north": 3172,
+      "direction_south": 1895
+    },
+    {
+      "date": "24/03/2026",
+      "dow": "Tuesday",
+      "passengers": 5106,
+      "direction_north": 3381,
+      "direction_south": 1725
+    },
+    {
+      "date": "25/03/2026",
+      "dow": "Wednesday",
+      "passengers": 5942,
+      "direction_north": 3953,
+      "direction_south": 1989
+    },
+    {
+      "date": "26/03/2026",
+      "dow": "Thursday",
+      "passengers": 5911,
+      "direction_north": 3857,
+      "direction_south": 2054
+    },
+    {
+      "date": "27/03/2026",
+      "dow": "Friday",
+      "passengers": 7189,
+      "direction_north": 4597,
+      "direction_south": 2592
+    },
+    {
+      "date": "28/03/2026",
+      "dow": "Saturday",
+      "passengers": 7188,
+      "direction_north": 4446,
+      "direction_south": 2742
+    },
+    {
+      "date": "29/03/2026",
+      "dow": "Sunday",
+      "passengers": 5529,
+      "direction_north": 3557,
+      "direction_south": 1972
+    },
+    {
+      "date": "30/03/2026",
+      "dow": "Monday",
+      "passengers": 5206,
+      "direction_north": 3527,
+      "direction_south": 1679
+    },
+    {
+      "date": "31/03/2026",
+      "dow": "Tuesday",
+      "passengers": 3912,
+      "direction_north": 2727,
+      "direction_south": 1185
+    }
+  ],
+  "top_stops": [
+    {
+      "rank": 1,
+      "stop": "Broadbeach South station",
+      "boarding": 1735,
+      "alighting": 43192,
+      "total": 44927
+    },
+    {
+      "rank": 2,
+      "stop": "Gold Coast Highway at Burleigh Heads",
+      "boarding": 49,
+      "alighting": 30807,
+      "total": 30856
+    },
+    {
+      "rank": 3,
+      "stop": "Burleigh Heads station",
+      "boarding": 13305,
+      "alighting": 5801,
+      "total": 19106
+    },
+    {
+      "rank": 4,
+      "stop": "Coolangatta Central",
+      "boarding": 10577,
+      "alighting": 4007,
+      "total": 14584
+    },
+    {
+      "rank": 5,
+      "stop": "Gold Coast Hwy at Miami North station",
+      "boarding": 8173,
+      "alighting": 3365,
+      "total": 11538
+    },
+    {
+      "rank": 6,
+      "stop": "Gold Coast Hwy at Burleigh Heads",
+      "boarding": 5654,
+      "alighting": 3420,
+      "total": 9074
+    },
+    {
+      "rank": 7,
+      "stop": "Currumbin Wildlife Sanctuary",
+      "boarding": 6239,
+      "alighting": 2501,
+      "total": 8740
+    },
+    {
+      "rank": 8,
+      "stop": "Palm Beach",
+      "boarding": 5189,
+      "alighting": 2751,
+      "total": 7940
+    },
+    {
+      "rank": 9,
+      "stop": "Griffith St at Coolangatta East",
+      "boarding": 3774,
+      "alighting": 4079,
+      "total": 7853
+    },
+    {
+      "rank": 10,
+      "stop": "Golden Four Dr at Tugun Beach shops",
+      "boarding": 4206,
+      "alighting": 2745,
+      "total": 6951
+    },
+    {
+      "rank": 11,
+      "stop": "Gold Coast Hwy at Miami Hotel",
+      "boarding": 5017,
+      "alighting": 1933,
+      "total": 6950
+    },
+    {
+      "rank": 12,
+      "stop": "Musgrave St at Kirra shops",
+      "boarding": 4398,
+      "alighting": 2464,
+      "total": 6862
+    },
+    {
+      "rank": 13,
+      "stop": "Gold Coast Hwy at Mermaid Beach South station",
+      "boarding": 4702,
+      "alighting": 2036,
+      "total": 6738
+    },
+    {
+      "rank": 14,
+      "stop": "Wharf St at Tweed Heads",
+      "boarding": 6240,
+      "alighting": 361,
+      "total": 6601
+    },
+    {
+      "rank": 15,
+      "stop": "Gold Coast Hwy at Mermaid Beach station",
+      "boarding": 3452,
+      "alighting": 2272,
+      "total": 5724
+    },
+    {
+      "rank": 16,
+      "stop": "Musgrave St at Coyne Street",
+      "boarding": 3160,
+      "alighting": 2445,
+      "total": 5605
+    },
+    {
+      "rank": 17,
+      "stop": "Twin Towns Services Club",
+      "boarding": 5262,
+      "alighting": 315,
+      "total": 5577
+    },
+    {
+      "rank": 18,
+      "stop": "Gold Coast Hwy at Miami station",
+      "boarding": 3346,
+      "alighting": 1185,
+      "total": 4531
+    },
+    {
+      "rank": 19,
+      "stop": "Burleigh Heads Primary School",
+      "boarding": 3612,
+      "alighting": 503,
+      "total": 4115
+    },
+    {
+      "rank": 20,
+      "stop": "Golden Four Dr at North Kirra Beach",
+      "boarding": 2157,
+      "alighting": 1930,
+      "total": 4087
+    },
+    {
+      "rank": 21,
+      "stop": "Gold Coast Hwy at Nobby Beach station",
+      "boarding": 3317,
+      "alighting": 770,
+      "total": 4087
+    },
+    {
+      "rank": 22,
+      "stop": "Gold Coast Hwy at Palm Beach Police Station",
+      "boarding": 2926,
+      "alighting": 1147,
+      "total": 4073
+    },
+    {
+      "rank": 23,
+      "stop": "Gold Coast Hwy at Thrower Drive",
+      "boarding": 3035,
+      "alighting": 1015,
+      "total": 4050
+    },
+    {
+      "rank": 24,
+      "stop": "Nineteenth Avenue",
+      "boarding": 2488,
+      "alighting": 1375,
+      "total": 3863
+    },
+    {
+      "rank": 25,
+      "stop": "Gold Coast Hwy at Anzac Pde CLOSED",
+      "boarding": 2273,
+      "alighting": 1061,
+      "total": 3334
+    },
+    {
+      "rank": 26,
+      "stop": "Gold Coast Hwy at Tallebudgera Tourist Park",
+      "boarding": 2238,
+      "alighting": 1094,
+      "total": 3332
+    },
+    {
+      "rank": 27,
+      "stop": "Marine Pde at Kirra Beach",
+      "boarding": 1706,
+      "alighting": 1587,
+      "total": 3293
+    },
+    {
+      "rank": 28,
+      "stop": "Marine Pde at Kirra Beach Hotel",
+      "boarding": 2486,
+      "alighting": 796,
+      "total": 3282
+    },
+    {
+      "rank": 29,
+      "stop": "Golden Four Dr at George Street",
+      "boarding": 1788,
+      "alighting": 1428,
+      "total": 3216
+    },
+    {
+      "rank": 30,
+      "stop": "Twenty Seventh Avenue",
+      "boarding": 2136,
+      "alighting": 1041,
+      "total": 3177
+    }
+  ],
+  "top_routes": [
+    {
+      "rank": 1,
+      "boarding": "Burleigh Heads station",
+      "alighting": "Broadbeach South station",
+      "passengers": 8179
+    },
+    {
+      "rank": 2,
+      "boarding": "Gold Coast Hwy at Miami North station",
+      "alighting": "Broadbeach South station",
+      "passengers": 4017
+    },
+    {
+      "rank": 3,
+      "boarding": "Gold Coast Hwy at Miami Hotel",
+      "alighting": "Broadbeach South station",
+      "passengers": 3242
+    },
+    {
+      "rank": 4,
+      "boarding": "Currumbin Wildlife Sanctuary",
+      "alighting": "Broadbeach South station",
+      "passengers": 2953
+    },
+    {
+      "rank": 5,
+      "boarding": "Coolangatta Central",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 2576
+    },
+    {
+      "rank": 6,
+      "boarding": "Gold Coast Hwy at Mermaid Beach South station",
+      "alighting": "Broadbeach South station",
+      "passengers": 2311
+    },
+    {
+      "rank": 7,
+      "boarding": "Burleigh Heads Primary School",
+      "alighting": "Broadbeach South station",
+      "passengers": 2145
+    },
+    {
+      "rank": 8,
+      "boarding": "Gold Coast Hwy at Thrower Drive",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 2077
+    },
+    {
+      "rank": 9,
+      "boarding": "Gold Coast Hwy at Miami North station",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 1951
+    },
+    {
+      "rank": 10,
+      "boarding": "Wharf St at Tweed Heads",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 1923
+    },
+    {
+      "rank": 11,
+      "boarding": "Burleigh Heads station",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 1830
+    },
+    {
+      "rank": 12,
+      "boarding": "Gold Coast Hwy at Miami station",
+      "alighting": "Broadbeach South station",
+      "passengers": 1728
+    },
+    {
+      "rank": 13,
+      "boarding": "Coolangatta Central",
+      "alighting": "Broadbeach South station",
+      "passengers": 1615
+    },
+    {
+      "rank": 14,
+      "boarding": "Gold Coast Hwy at Anzac Pde CLOSED",
+      "alighting": "Broadbeach South station",
+      "passengers": 1340
+    },
+    {
+      "rank": 15,
+      "boarding": "Wharf St at Tweed Heads",
+      "alighting": "Broadbeach South station",
+      "passengers": 1301
+    },
+    {
+      "rank": 16,
+      "boarding": "Twin Towns Services Club",
+      "alighting": "Broadbeach South station",
+      "passengers": 1229
+    },
+    {
+      "rank": 17,
+      "boarding": "Gold Coast Hwy at Burleigh Heads",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 1090
+    },
+    {
+      "rank": 18,
+      "boarding": "Palm Beach",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 1068
+    },
+    {
+      "rank": 19,
+      "boarding": "Twin Towns Services Club",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 1027
+    },
+    {
+      "rank": 20,
+      "boarding": "Palm Beach",
+      "alighting": "Broadbeach South station",
+      "passengers": 1019
+    },
+    {
+      "rank": 21,
+      "boarding": "Musgrave St at Kirra shops",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 981
+    },
+    {
+      "rank": 22,
+      "boarding": "Gold Coast Hwy at Palm Beach Police Station",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 972
+    },
+    {
+      "rank": 23,
+      "boarding": "Golden Four Dr at Tugun Beach shops",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 901
+    },
+    {
+      "rank": 24,
+      "boarding": "Griffith St at Coolangatta East",
+      "alighting": "Gold Coast Highway at Burleigh Heads",
+      "passengers": 834
+    },
+    {
+      "rank": 25,
+      "boarding": "Burleigh Heads National Park",
+      "alighting": "Broadbeach South station",
+      "passengers": 798
+    }
+  ]
+}

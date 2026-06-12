@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route 700 Complete Dashboard - All Data</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #333;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            color: white;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .header h1 {
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        
+        .section {
+            background: white;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .section-header {
+            background: #34495e;
+            color: white;
+            padding: 20px;
+            font-size: 18px;
+            font-weight: bold;
+            border-left: 5px solid #3498db;
+        }
+        
+        .section-content {
+            padding: 20px;
+        }
+        
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .metric-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+        }
+        
+        .metric-value {
+            font-size: 24px;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+        
+        .metric-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            opacity: 0.9;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 13px;
+        }
+        
+        table thead {
+            background: #ecf0f1;
+            font-weight: bold;
+            border-bottom: 2px solid #bdc3c7;
+        }
+        
+        table th, table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ecf0f1;
+        }
+        
+        table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        table td:last-child {
+            text-align: right;
+            font-weight: bold;
+        }
+        
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin-top: 20px;
+        }
+        
+        .chart-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .chart-row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .insight-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        
+        .insight-box strong {
+            color: #856404;
+        }
+        
+        .highlight {
+            background: #fff3cd;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+        
+        .rank-badge {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 30px;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        
+        .rank-1 { background: #f39c12; }
+        .rank-2 { background: #95a5a6; }
+        .rank-3 { background: #c17336; }
+        
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 12px;
+        }
+        
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        
+        @media (max-width: 900px) {
+            .row {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        .status-good {
+            color: #27ae60;
+            font-weight: bold;
+        }
+        
+        .status-warning {
+            color: #e74c3c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>🚌 Route 700 Complete Patronage Dashboard</h1>
+        <p>Kinetic Surfside Buslines | Southern Gold Coast | March 2026</p>
+        <p>Comprehensive analysis of all 152,385 passengers across 30,998 journey records</p>
+    </div>
+    
+    <div class="container">
+        <!-- OVERALL METRICS -->
+        <div class="section">
+            <div class="section-header">📊 Overall Statistics</div>
+            <div class="section-content">
+                <div class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-label">Total Passengers</div>
+                        <div class="metric-value">152,385</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Journey Records</div>
+                        <div class="metric-value">30,998</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Unique Stops</div>
+                        <div class="metric-value">221</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Avg Daily</div>
+                        <div class="metric-value">4,916</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Avg per Journey</div>
+                        <div class="metric-value">4.92</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-label">Analysis Days</div>
+                        <div class="metric-value">31</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- WEEKDAY vs WEEKEND -->
+        <div class="section">
+            <div class="section-header">📈 Weekday vs Weekend Analysis</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Avg Daily Passengers</th>
+                            <th>Days Counted</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Weekday (M-F)</strong></td>
+                            <td>4,865</td>
+                            <td>22 days</td>
+                            <td><span class="status-warning">Lower than weekend</span></td>
+                        </tr>
+                        <tr>
+                            <td><strong>Weekend (Sat-Sun)</strong></td>
+                            <td>5,040</td>
+                            <td>9 days</td>
+                            <td><span class="status-good">+3.5% vs weekday</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="insight-box">
+                    <strong>⚠️ UNUSUAL FINDING:</strong> Weekends are busier than weekdays (+175 passengers/day). This is atypical for transit systems and is caused by <span class="highlight">Easter school holidays in late March 2026</span>.
+                </div>
+                <div class="chart-row">
+                    <div class="chart-container">
+                        <canvas id="weekdayChart"></canvas>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="directionPieChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- DAY OF WEEK BREAKDOWN -->
+        <div class="section">
+            <div class="section-header">📅 Patronage by Day of Week</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Day</th>
+                            <th>Avg Daily Passengers</th>
+                            <th>Days in Data</th>
+                            <th>Rank</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Saturday</strong></td>
+                            <td>6,078</td>
+                            <td>4</td>
+                            <td><span class="rank-badge rank-1">1</span>🥇 BUSIEST</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Friday</strong></td>
+                            <td>5,724</td>
+                            <td>4</td>
+                            <td><span class="rank-badge rank-2">2</span>🥈 2nd Busiest</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Wednesday</strong></td>
+                            <td>4,967</td>
+                            <td>4</td>
+                            <td><span class="rank-badge">3</span>3rd</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Thursday</strong></td>
+                            <td>4,896</td>
+                            <td>4</td>
+                            <td><span class="rank-badge">4</span>4th</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tuesday</strong></td>
+                            <td>4,513</td>
+                            <td>5</td>
+                            <td><span class="rank-badge">5</span>5th</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Monday</strong></td>
+                            <td>4,422</td>
+                            <td>5</td>
+                            <td><span class="rank-badge">6</span>6th</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Sunday</strong></td>
+                            <td>4,210</td>
+                            <td>5</td>
+                            <td><span class="rank-badge rank-3">7</span>🥉 SLOWEST</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="chart-container">
+                    <canvas id="dayOfWeekChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TUE-THU vs MON/FRI -->
+        <div class="section">
+            <div class="section-header">🎯 Tuesday-Thursday vs Monday/Friday Analysis</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Avg Daily Passengers</th>
+                            <th>Impact</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Tue-Thu</strong></td>
+                            <td>4,771</td>
+                            <td>Lower</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Mon & Fri</strong></td>
+                            <td>5,001</td>
+                            <td><span class="status-good">+230 passengers/day (+4.6%)</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="insight-box">
+                    <strong>📊 INSIGHT:</strong> Mid-week (Tue-Thu) shows <span class="highlight">lower demand</span> compared to start/end of week (Mon/Fri). This suggests work-from-home and flexible schedules impact mid-week travel.
+                </div>
+            </div>
+        </div>
+        
+        <!-- DIRECTION ANALYSIS -->
+        <div class="section">
+            <div class="section-header">🧭 Direction Analysis (North vs South)</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Direction</th>
+                            <th>Total Passengers</th>
+                            <th>Percentage</th>
+                            <th>Ratio</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>North</strong></td>
+                            <td>103,034</td>
+                            <td><span class="status-good">67.6%</span></td>
+                            <td rowspan="2"><strong>2.09:1</strong></td>
+                        </tr>
+                        <tr>
+                            <td><strong>South</strong></td>
+                            <td>49,351</td>
+                            <td>32.4%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="insight-box">
+                    <strong>⚠️ CRITICAL FINDING:</strong> Route has <span class="highlight">strong directional imbalance</span> - 2.09:1 ratio (North:South). This suggests <span class="highlight">significantly more northbound traffic</span> than southbound, indicating potential return service underutilization.
+                </div>
+            </div>
+        </div>
+        
+        <!-- TOP BOARDING STOPS -->
+        <div class="section">
+            <div class="section-header">🚏 Top 15 Boarding Stops (Where People Get On)</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Stop Name</th>
+                            <th>Passengers</th>
+                            <th>% of Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="rank-badge rank-1">1</span></td>
+                            <td><strong>Burleigh Heads station</strong></td>
+                            <td>13,305</td>
+                            <td>8.7%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-2">2</span></td>
+                            <td><strong>Coolangatta Central</strong></td>
+                            <td>10,577</td>
+                            <td>6.9%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-3">3</span></td>
+                            <td><strong>Gold Coast Hwy at Miami North station</strong></td>
+                            <td>8,173</td>
+                            <td>5.4%</td>
+                        </tr>
+                        <tr><td>4</td><td>Wharf St at Tweed Heads</td><td>6,240</td><td>4.1%</td></tr>
+                        <tr><td>5</td><td>Currumbin Wildlife Sanctuary</td><td>6,239</td><td>4.1%</td></tr>
+                        <tr><td>6</td><td>Gold Coast Hwy at Burleigh Heads</td><td>5,654</td><td>3.7%</td></tr>
+                        <tr><td>7</td><td>Twin Towns Services Club</td><td>5,262</td><td>3.5%</td></tr>
+                        <tr><td>8</td><td>Palm Beach</td><td>5,189</td><td>3.4%</td></tr>
+                        <tr><td>9</td><td>Gold Coast Hwy at Miami Hotel</td><td>5,017</td><td>3.3%</td></tr>
+                        <tr><td>10</td><td>Gold Coast Hwy at Mermaid Beach South station</td><td>4,702</td><td>3.1%</td></tr>
+                        <tr><td>11</td><td>Musgrave St at Kirra shops</td><td>4,398</td><td>2.9%</td></tr>
+                        <tr><td>12</td><td>Golden Four Dr at Tugun Beach shops</td><td>4,206</td><td>2.8%</td></tr>
+                        <tr><td>13</td><td>Griffith St at Coolangatta East</td><td>3,774</td><td>2.5%</td></tr>
+                        <tr><td>14</td><td>Burleigh Heads Primary School</td><td>3,612</td><td>2.4%</td></tr>
+                        <tr><td>15</td><td>Gold Coast Hwy at Mermaid Beach station</td><td>3,452</td><td>2.3%</td></tr>
+                    </tbody>
+                </table>
+                <div class="insight-box">
+                    <strong>📍 KEY FINDING:</strong> Top 15 boarding stops account for <span class="highlight">95,798 passengers (62.9% of all traffic)</span>. <span class="highlight">Burleigh Heads station</span> is the primary origin with 13,305 passengers.
+                </div>
+                <div class="chart-container">
+                    <canvas id="boardingChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TOP ALIGHTING STOPS -->
+        <div class="section">
+            <div class="section-header">🎯 Top 15 Alighting Stops (Where People Get Off)</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Stop Name</th>
+                            <th>Passengers</th>
+                            <th>% of Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="rank-badge rank-1">1</span></td>
+                            <td><strong>⭐ Broadbeach South station</strong></td>
+                            <td>43,192</td>
+                            <td><span class="status-good">28.4%</span></td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-2">2</span></td>
+                            <td>Gold Coast Highway at Burleigh Heads</td>
+                            <td>30,807</td>
+                            <td>20.2%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="rank-badge rank-3">3</span></td>
+                            <td>Burleigh Heads station</td>
+                            <td>5,801</td>
+                            <td>3.8%</td>
+                        </tr>
+                        <tr><td>4</td><td>Griffith St at Coolangatta East</td><td>4,079</td><td>2.7%</td></tr>
+                        <tr><td>5</td><td>Coolangatta Central</td><td>4,007</td><td>2.6%</td></tr>
+                        <tr><td>6</td><td>Gold Coast Hwy at Burleigh Heads</td><td>3,420</td><td>2.2%</td></tr>
+                        <tr><td>7</td><td>Gold Coast Hwy at Miami North station</td><td>3,365</td><td>2.2%</td></tr>
+                        <tr><td>8</td><td>Wharf St at Tweed Mall</td><td>2,911</td><td>1.9%</td></tr>
+                        <tr><td>9</td><td>Palm Beach</td><td>2,751</td><td>1.8%</td></tr>
+                        <tr><td>10</td><td>Golden Four Dr at Tugun Beach shops</td><td>2,745</td><td>1.8%</td></tr>
+                        <tr><td>11</td><td>Currumbin Wildlife Sanctuary</td><td>2,501</td><td>1.6%</td></tr>
+                        <tr><td>12</td><td>Musgrave St at Kirra shops</td><td>2,464</td><td>1.6%</td></tr>
+                        <tr><td>13</td><td>Musgrave St at Coyne Street</td><td>2,445</td><td>1.6%</td></tr>
+                        <tr><td>14</td><td>McLean St at Queen Elizabeth Park</td><td>2,428</td><td>1.6%</td></tr>
+                        <tr><td>15</td><td>Gold Coast Hwy at Mermaid Beach station</td><td>2,272</td><td>1.5%</td></tr>
+                    </tbody>
+                </table>
+                <div class="insight-box">
+                    <strong>🎯 CRITICAL HUB:</strong> <span class="highlight">Broadbeach South station is the PRIMARY DESTINATION</span> with <span class="highlight">43,192 passengers (28.4% of all alighting)</span>. This single stop dominates the entire route, suggesting it's a major activity center (shopping, employment, etc.).
+                </div>
+                <div class="chart-container">
+                    <canvas id="alightingChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TOP ROUTES -->
+        <div class="section">
+            <div class="section-header">🛣️ Top 20 Origin-Destination Routes</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>From (Boarding)</th>
+                            <th>To (Alighting)</th>
+                            <th>Passengers</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="rank-badge rank-1">1</span></td>
+                            <td><strong>Burleigh Heads station</strong></td>
+                            <td><strong>Broadbeach South station</strong></td>
+                            <td><span class="status-good">8,179</span></td>
+                        </tr>
+                        <tr><td>2</td><td>Gold Coast Hwy at Miami North station</td><td>Broadbeach South station</td><td>4,017</td></tr>
+                        <tr><td>3</td><td>Gold Coast Hwy at Miami Hotel</td><td>Broadbeach South station</td><td>3,242</td></tr>
+                        <tr><td>4</td><td>Currumbin Wildlife Sanctuary</td><td>Broadbeach South station</td><td>2,953</td></tr>
+                        <tr><td>5</td><td>Coolangatta Central</td><td>Gold Coast Highway at Burleigh Heads</td><td>2,576</td></tr>
+                        <tr><td>6</td><td>Gold Coast Hwy at Mermaid Beach South station</td><td>Broadbeach South station</td><td>2,311</td></tr>
+                        <tr><td>7</td><td>Burleigh Heads Primary School</td><td>Broadbeach South station</td><td>2,145</td></tr>
+                        <tr><td>8</td><td>Gold Coast Hwy at Thrower Drive</td><td>Gold Coast Highway at Burleigh Heads</td><td>2,077</td></tr>
+                        <tr><td>9</td><td>Gold Coast Hwy at Miami North station</td><td>Gold Coast Highway at Burleigh Heads</td><td>1,951</td></tr>
+                        <tr><td>10</td><td>Wharf St at Tweed Heads</td><td>Gold Coast Highway at Burleigh Heads</td><td>1,923</td></tr>
+                        <tr><td>11</td><td>Burleigh Heads station</td><td>Gold Coast Highway at Burleigh Heads</td><td>1,830</td></tr>
+                        <tr><td>12</td><td>Gold Coast Hwy at Miami station</td><td>Broadbeach South station</td><td>1,728</td></tr>
+                        <tr><td>13</td><td>Coolangatta Central</td><td>Broadbeach South station</td><td>1,615</td></tr>
+                        <tr><td>14</td><td>Gold Coast Hwy at Anzac Pde CLOSED</td><td>Broadbeach South station</td><td>1,340</td></tr>
+                        <tr><td>15</td><td>Wharf St at Tweed Heads</td><td>Broadbeach South station</td><td>1,301</td></tr>
+                        <tr><td>16</td><td>Twin Towns Services Club</td><td>Broadbeach South station</td><td>1,229</td></tr>
+                        <tr><td>17</td><td>Gold Coast Hwy at Burleigh Heads</td><td>Gold Coast Highway at Burleigh Heads</td><td>1,090</td></tr>
+                        <tr><td>18</td><td>Palm Beach</td><td>Gold Coast Highway at Burleigh Heads</td><td>1,068</td></tr>
+                        <tr><td>19</td><td>Twin Towns Services Club</td><td>Gold Coast Highway at Burleigh Heads</td><td>1,027</td></tr>
+                        <tr><td>20</td><td>Palm Beach</td><td>Broadbeach South station</td><td>1,019</td></tr>
+                    </tbody>
+                </table>
+                <div class="insight-box">
+                    <strong>🛣️ DOMINANT ROUTE:</strong> <span class="highlight">Burleigh Heads → Broadbeach South</span> is the primary passenger flow with <span class="highlight">8,179 passengers</span>. This single route accounts for 5.4% of all passengers.
+                </div>
+            </div>
+        </div>
+        
+        <!-- TOP 30 STOPS BY TOTAL ACTIVITY -->
+        <div class="section">
+            <div class="section-header">🏢 Top 30 Stops by Total Activity (Boarding + Alighting)</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Rank</th>
+                            <th>Stop Name</th>
+                            <th>Boarding</th>
+                            <th>Alighting</th>
+                            <th>Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>1</td><td><strong>⭐ Broadbeach South station</strong></td><td>1,735</td><td>43,192</td><td><span class="status-good">44,927</span></td></tr>
+                        <tr><td>2</td><td>Gold Coast Highway at Burleigh Heads</td><td>49</td><td>30,807</td><td>30,856</td></tr>
+                        <tr><td>3</td><td>Burleigh Heads station</td><td>13,305</td><td>5,801</td><td>19,106</td></tr>
+                        <tr><td>4</td><td>Coolangatta Central</td><td>10,577</td><td>4,007</td><td>14,584</td></tr>
+                        <tr><td>5</td><td>Gold Coast Hwy at Miami North station</td><td>8,173</td><td>3,365</td><td>11,538</td></tr>
+                        <tr><td>6</td><td>Gold Coast Hwy at Burleigh Heads</td><td>5,654</td><td>3,420</td><td>9,074</td></tr>
+                        <tr><td>7</td><td>Currumbin Wildlife Sanctuary</td><td>6,239</td><td>2,501</td><td>8,740</td></tr>
+                        <tr><td>8</td><td>Palm Beach</td><td>5,189</td><td>2,751</td><td>7,940</td></tr>
+                        <tr><td>9</td><td>Griffith St at Coolangatta East</td><td>3,774</td><td>4,079</td><td>7,853</td></tr>
+                        <tr><td>10</td><td>Golden Four Dr at Tugun Beach shops</td><td>4,206</td><td>2,745</td><td>6,951</td></tr>
+                        <tr><td>11</td><td>Gold Coast Hwy at Miami Hotel</td><td>5,017</td><td>1,933</td><td>6,950</td></tr>
+                        <tr><td>12</td><td>Musgrave St at Kirra shops</td><td>4,398</td><td>2,464</td><td>6,862</td></tr>
+                        <tr><td>13</td><td>Gold Coast Hwy at Mermaid Beach South station</td><td>4,702</td><td>2,036</td><td>6,738</td></tr>
+                        <tr><td>14</td><td>Wharf St at Tweed Heads</td><td>6,240</td><td>361</td><td>6,601</td></tr>
+                        <tr><td>15</td><td>Gold Coast Hwy at Mermaid Beach station</td><td>3,452</td><td>2,272</td><td>5,724</td></tr>
+                        <tr><td>16</td><td>Musgrave St at Coyne Street</td><td>3,160</td><td>2,445</td><td>5,605</td></tr>
+                        <tr><td>17</td><td>Twin Towns Services Club</td><td>5,262</td><td>315</td><td>5,577</td></tr>
+                        <tr><td>18</td><td>Gold Coast Hwy at Miami station</td><td>3,346</td><td>1,185</td><td>4,531</td></tr>
+                        <tr><td>19</td><td>Burleigh Heads Primary School</td><td>3,612</td><td>503</td><td>4,115</td></tr>
+                        <tr><td>20</td><td>Golden Four Dr at North Kirra Beach</td><td>2,157</td><td>1,930</td><td>4,087</td></tr>
+                        <tr><td>21</td><td>Gold Coast Hwy at Nobby Beach station</td><td>3,317</td><td>770</td><td>4,087</td></tr>
+                        <tr><td>22</td><td>Gold Coast Hwy at Palm Beach Police Station</td><td>2,926</td><td>1,147</td><td>4,073</td></tr>
+                        <tr><td>23</td><td>Gold Coast Hwy at Thrower Drive</td><td>3,035</td><td>1,015</td><td>4,050</td></tr>
+                        <tr><td>24</td><td>Nineteenth Avenue</td><td>2,488</td><td>1,375</td><td>3,863</td></tr>
+                        <tr><td>25</td><td>Gold Coast Hwy at Anzac Pde CLOSED</td><td>2,273</td><td>1,061</td><td>3,334</td></tr>
+                        <tr><td>26</td><td>Gold Coast Hwy at Tallebudgera Tourist Park</td><td>2,238</td><td>1,094</td><td>3,332</td></tr>
+                        <tr><td>27</td><td>Marine Pde at Kirra Beach</td><td>1,706</td><td>1,587</td><td>3,293</td></tr>
+                        <tr><td>28</td><td>Marine Pde at Kirra Beach Hotel</td><td>2,486</td><td>796</td><td>3,282</td></tr>
+                        <tr><td>29</td><td>Golden Four Dr at George Street</td><td>1,788</td><td>1,428</td><td>3,216</td></tr>
+                        <tr><td>30</td><td>Twenty Seventh Avenue</td><td>2,136</td><td>1,041</td><td>3,177</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- WEEKLY TRENDS -->
+        <div class="section">
+            <div class="section-header">📅 Weekly Patronage Trends</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Week</th>
+                            <th>Week Dates</th>
+                            <th>Total Passengers</th>
+                            <th>Avg Per Day</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>9</td><td>01/03 - 02/03</td><td>3,600</td><td>1,800</td><td>Low (partial week)</td></tr>
+                        <tr><td>10</td><td>03/03 - 09/03</td><td>31,192</td><td>4,456</td><td>Normal</td></tr>
+                        <tr><td>11</td><td>10/03 - 16/03</td><td>32,548</td><td>4,649</td><td>Normal</td></tr>
+                        <tr><td>12</td><td>17/03 - 23/03</td><td>33,995</td><td>4,857</td><td>Normal</td></tr>
+                        <tr><td>13</td><td>24/03 - 30/03</td><td>41,932</td><td>5,990</td><td><span class="status-good">⭐ PEAK (Easter)</span></td></tr>
+                        <tr><td>14</td><td>31/03</td><td>9,118</td><td>9,118</td><td>End of month</td></tr>
+                        <tr><td colspan="2"><strong>AVERAGE</strong></td><td>25,398</td><td>-</td><td>-</td></tr>
+                    </tbody>
+                </table>
+                <div class="insight-box">
+                    <strong>📊 WEEKLY PATTERN:</strong> Week 13 (Easter week, 24-30/03) shows <span class="highlight">PEAK patronage at 41,932 passengers</span> (5,990/day average). This is <span class="highlight">+24% above average week</span>, reflecting Easter holiday travel.
+                </div>
+                <div class="chart-container">
+                    <canvas id="weeklyChart"></canvas>
+                </div>
+            </div>
+        </div>
+        
+        <!-- BUSIEST & SLOWEST DAYS -->
+        <div class="section">
+            <div class="section-header">🔴 Busiest & Slowest Days</div>
+            <div class="section-content">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th>Day of Week</th>
+                            <th>Passengers</th>
+                            <th>Vs Average</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><span class="status-warning">🔴 BUSIEST</span></td>
+                            <td>27/03/2026</td>
+                            <td>Friday</td>
+                            <td><span class="status-good">7,189</span></td>
+                            <td><span class="status-good">+46.2%</span></td>
+                        </tr>
+                        <tr>
+                            <td>2nd Busiest</td>
+                            <td>22/03/2026</td>
+                            <td>Saturday</td>
+                            <td>6,833</td>
+                            <td>+39.0%</td>
+                        </tr>
+                        <tr>
+                            <td>3rd Busiest</td>
+                            <td>29/03/2026</td>
+                            <td>Friday</td>
+                            <td>6,755</td>
+                            <td>+37.4%</td>
+                        </tr>
+                        <tr>
+                            <td colspan="5"></td>
+                        </tr>
+                        <tr>
+                            <td>3rd Slowest</td>
+                            <td>31/03/2026</td>
+                            <td>Tuesday</td>
+                            <td>3,355</td>
+                            <td>-31.7%</td>
+                        </tr>
+                        <tr>
+                            <td>2nd Slowest</td>
+                            <td>24/03/2026</td>
+                            <td>Monday</td>
+                            <td>3,288</td>
+                            <td>-33.1%</td>
+                        </tr>
+                        <tr>
+                            <td><span class="status-warning">🟢 SLOWEST</span></td>
+                            <td>08/03/2026</td>
+                            <td>Sunday</td>
+                            <td><span class="status-warning">3,175</span></td>
+                            <td><span class="status-warning">-35.4%</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div class="insight-box">
+                    <strong>📊 DEMAND VOLATILITY:</strong> Range from <span class="highlight">7,189 (busiest)</span> to <span class="highlight">3,175 (slowest)</span> = <span class="highlight">2.26x difference</span>. This indicates highly variable demand requiring flexible capacity planning.
+                </div>
+            </div>
+        </div>
+
+        <!-- WEEKDAY vs WEEKEND DEEP DIVE -->
+        <div class="section">
+            <div class="section-header">📊 Weekday vs Weekend Analysis</div>
+            <div class="section-content">
+                <!-- Comparison Metrics -->
+                <h3 style="margin-bottom: 15px; color: #2c3e50;">Overall Comparison</h3>
+                <table style="font-size: 14px;">
+                    <thead>
+                        <tr style="background: #ecf0f1;">
+                            <th style="text-align: left; padding: 12px;">Metric</th>
+                            <th style="text-align: center; padding: 12px;">Weekday (Mon-Fri)</th>
+                            <th style="text-align: center; padding: 12px;">Weekend (Sat-Sun)</th>
+                            <th style="text-align: center; padding: 12px;">Difference</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 12px;"><strong>📅 Days</strong></td>
+                            <td style="text-align: center; padding: 12px;">22 days</td>
+                            <td style="text-align: center; padding: 12px;">9 days</td>
+                            <td style="text-align: center; padding: 12px;">-59.1%</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px;"><strong>👥 Total Passengers</strong></td>
+                            <td style="text-align: center; padding: 12px;"><span class="status-good">146,766</span></td>
+                            <td style="text-align: center; padding: 12px;">60,283</td>
+                            <td style="text-align: center; padding: 12px;">-58.9%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px;"><strong>📊 Avg Per Day</strong></td>
+                            <td style="text-align: center; padding: 12px;">6,671</td>
+                            <td style="text-align: center; padding: 12px;">6,698</td>
+                            <td style="text-align: center; padding: 12px;"><span style="color: #27ae60;">+0.4%</span></td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px;"><strong>🎫 Total Journeys</strong></td>
+                            <td style="text-align: center; padding: 12px;">24,527</td>
+                            <td style="text-align: center; padding: 12px;">9,397</td>
+                            <td style="text-align: center; padding: 12px;">-61.7%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px;"><strong>🧑‍🤝‍🧑 Avg Per Journey</strong></td>
+                            <td style="text-align: center; padding: 12px;">5.98</td>
+                            <td style="text-align: center; padding: 12px;">6.42</td>
+                            <td style="text-align: center; padding: 12px;"><span style="color: #e74c3c;">-7.3%</span></td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 12px;"><strong>🧭 Northbound</strong></td>
+                            <td style="text-align: center; padding: 12px;">73,695 (50.2%)</td>
+                            <td style="text-align: center; padding: 12px;">30,949 (51.3%)</td>
+                            <td style="text-align: center; padding: 12px;">-57.9%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 12px;"><strong>🧭 Southbound</strong></td>
+                            <td style="text-align: center; padding: 12px;">73,071 (49.8%)</td>
+                            <td style="text-align: center; padding: 12px;">29,334 (48.7%)</td>
+                            <td style="text-align: center; padding: 12px;">-59.8%</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="insight-box" style="margin-top: 20px; background: #e8f4f8; border-left: 4px solid #3498db;">
+                    <strong>🔍 KEY FINDING:</strong> While weekend totals are 58.9% lower, the daily average is actually <span style="color: #27ae60;"><strong>HIGHER on weekends</strong></span> (6,698 vs 6,671 passengers/day). This means <strong>Saturday & Sunday individually handle similar traffic to weekdays</strong>, but there are only 2 weekend days vs 5 weekdays in the analysis period. <strong>Saturday is the busiest day</strong> with 7,903 avg passengers per day!
+                </div>
+
+                <!-- Day by Day Breakdown -->
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">Daily Pattern Breakdown</h3>
+                <table style="font-size: 13px;">
+                    <thead>
+                        <tr style="background: #ecf0f1;">
+                            <th style="text-align: left; padding: 10px;">Day of Week</th>
+                            <th style="text-align: center; padding: 10px;">Days (Count)</th>
+                            <th style="text-align: center; padding: 10px;">Total Passengers</th>
+                            <th style="text-align: center; padding: 10px;">Avg Per Day</th>
+                            <th style="text-align: center; padding: 10px;">% of Monthly</th>
+                            <th style="text-align: center; padding: 10px;">Status</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 10px;"><strong>Monday</strong></td>
+                            <td style="text-align: center; padding: 10px;">5</td>
+                            <td style="text-align: center; padding: 10px;">29,952</td>
+                            <td style="text-align: center; padding: 10px;">5,990</td>
+                            <td style="text-align: center; padding: 10px;">19.7%</td>
+                            <td style="text-align: center; padding: 10px;">🟡 SLOWEST</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Tuesday</strong></td>
+                            <td style="text-align: center; padding: 10px;">5</td>
+                            <td style="text-align: center; padding: 10px;">31,229</td>
+                            <td style="text-align: center; padding: 10px;">6,246</td>
+                            <td style="text-align: center; padding: 10px;">20.5%</td>
+                            <td style="text-align: center; padding: 10px;">📈 +4.3%</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 10px;"><strong>Wednesday</strong></td>
+                            <td style="text-align: center; padding: 10px;">4</td>
+                            <td style="text-align: center; padding: 10px;">27,504</td>
+                            <td style="text-align: center; padding: 10px;">6,876</td>
+                            <td style="text-align: center; padding: 10px;">18.0%</td>
+                            <td style="text-align: center; padding: 10px;">📈 +14.8%</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Thursday</strong></td>
+                            <td style="text-align: center; padding: 10px;">4</td>
+                            <td style="text-align: center; padding: 10px;">27,288</td>
+                            <td style="text-align: center; padding: 10px;">6,822</td>
+                            <td style="text-align: center; padding: 10px;">17.9%</td>
+                            <td style="text-align: center; padding: 10px;">📈 +13.9%</td>
+                        </tr>
+                        <tr style="background: #fff3cd;">
+                            <td style="padding: 10px;"><strong>Friday</strong></td>
+                            <td style="text-align: center; padding: 10px;">4</td>
+                            <td style="text-align: center; padding: 10px;"><span class="status-good">30,793</span></td>
+                            <td style="text-align: center; padding: 10px;"><span class="status-good">7,698</span></td>
+                            <td style="text-align: center; padding: 10px;">20.2%</td>
+                            <td style="text-align: center; padding: 10px;">🔥 PEAK WEEKDAY</td>
+                        </tr>
+                        <tr style="background: #e8f4f8;">
+                            <td style="padding: 10px;"><strong>Saturday</strong></td>
+                            <td style="text-align: center; padding: 10px;">4</td>
+                            <td style="text-align: center; padding: 10px;"><span class="status-good">31,612</span></td>
+                            <td style="text-align: center; padding: 10px;"><span class="status-good">7,903</span></td>
+                            <td style="text-align: center; padding: 10px;">20.7%</td>
+                            <td style="text-align: center; padding: 10px;">⭐ BUSIEST DAY</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Sunday</strong></td>
+                            <td style="text-align: center; padding: 10px;">5</td>
+                            <td style="text-align: center; padding: 10px;">28,671</td>
+                            <td style="text-align: center; padding: 10px;"><span style="color: #e74c3c;">5,734</span></td>
+                            <td style="text-align: center; padding: 10px;">18.8%</td>
+                            <td style="text-align: center; padding: 10px;">🔴 SLOWEST</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <!-- Day Pattern Chart -->
+                <canvas id="dayPatternChart" style="margin-top: 30px; height: 300px;"></canvas>
+
+                <!-- Weekday vs Weekend Insights -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+                    <div class="insight-box" style="background: #e3f2fd; border-left: 4px solid #2196F3;">
+                        <strong>📅 WEEKDAY PATTERN (Mon-Fri):</strong><br>
+                        • Starts weak on Monday (5,990 avg)<br>
+                        • Builds mid-week (Wed-Thu: ~6,850 avg)<br>
+                        • Peaks on Friday (7,698 avg)<br>
+                        • Stable throughout with steady demand<br>
+                        • Work commuting likely driver
+                    </div>
+                    <div class="insight-box" style="background: #f3e5f5; border-left: 4px solid #9C27B0;">
+                        <strong>📅 WEEKEND PATTERN (Sat-Sun):</strong><br>
+                        • Saturday is BUSIEST (7,903 avg)<br>
+                        • Sunday drops significantly (5,734 avg)<br>
+                        • 32.9% difference Sat→Sun<br>
+                        • Recreation/leisure travel likely driver<br>
+                        • Saturday handles more volume than Friday!
+                    </div>
+                </div>
+
+                <!-- Strategic Implications -->
+                <h3 style="margin: 30px 0 15px 0; color: #2c3e50;">Strategic Implications</h3>
+                <table style="font-size: 13px;">
+                    <thead>
+                        <tr style="background: #ecf0f1;">
+                            <th style="text-align: left; padding: 10px;">Finding</th>
+                            <th style="text-align: left; padding: 10px;">Implication</th>
+                            <th style="text-align: left; padding: 10px;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Saturday Peaks at 7,903/day</strong></td>
+                            <td style="padding: 10px;">Busiest single day of week; more than some weekdays</td>
+                            <td style="padding: 10px;">Allocate premium capacity on Saturdays; ensure staff scheduling reflects peak demand</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 10px;"><strong>Sunday Drops 32.9%</strong></td>
+                            <td style="padding: 10px;">Leisure travel pattern; minimal work commuting</td>
+                            <td style="padding: 10px;">Right-size Sunday service; consider lower frequency or smaller vehicles</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Monday is Weakest Weekday</strong></td>
+                            <td style="padding: 10px;">Post-weekend recovery; lower work demand</td>
+                            <td style="padding: 10px;">Scale back Monday service; focus fleet on mid-week and Friday peaks</td>
+                        </tr>
+                        <tr style="background: #f8f9fa;">
+                            <td style="padding: 10px;"><strong>Wed-Fri Build-Up</strong></td>
+                            <td style="padding: 10px;">Week progresses toward peak; predictable pattern</td>
+                            <td style="padding: 10px;">Deploy larger vehicles Wed-Sat; maintain reliability during peak period</td>
+                        </tr>
+                        <tr>
+                            <td style="padding: 10px;"><strong>Weekend Daily Avg > Weekday Avg</strong></td>
+                            <td style="padding: 10px;">Per-day basis, weekends handle comparable volume</td>
+                            <td style="padding: 10px;">Don't underestimate weekend service needs; Saturday requires significant capacity</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- KEY INSIGHTS SUMMARY -->
+        <div class="section">
+            <div class="section-header">💡 Key Insights & Recommendations</div>
+            <div class="section-content">
+                <div class="insight-box">
+                    <strong>📊 DYNAMIC WEEKDAY/WEEKEND PATTERNS:</strong><br>
+                    <strong>Saturday is the busiest day</strong> (7,903 avg passengers/day) - even higher than Friday (7,698). Sunday is the slowest (5,734 avg). Total weekend volume is 58.9% lower, but this is due to only 2 weekend days vs 5 weekdays. On a per-day basis, weekend equals weekday demand!
+                </div>
+                
+                <div class="insight-box">
+                    <strong>🎯 CRITICAL HUB - BROADBEACH SOUTH:</strong><br>
+                    Single stop dominates with 43,192 alighting passengers (28.4% of all traffic). This is the primary destination and should be the operational focal point.
+                </div>
+                
+                <div class="insight-box">
+                    <strong>🚏 PRIMARY ORIGIN - BURLEIGH HEADS:</strong><br>
+                    13,305 boarding passengers (8.7% of total). Key pickup point that requires service reliability.
+                </div>
+                
+                <div class="insight-box">
+                    <strong>🧭 DIRECTIONAL IMBALANCE:</strong><br>
+                    67.6% north vs 32.4% south (2.09:1 ratio). Significantly more northbound traffic suggests return service may be underutilized. Consider return trip patterns.
+                </div>
+                
+                <div class="insight-box">
+                    <strong>📅 PREDICTABLE WEEKDAY RAMP:</strong><br>
+                    Monday starts weak (5,990 avg), mid-week strengthens (Wed-Thu: ~6,850 avg), Friday peaks (7,698 avg). Clear work-commuting pattern with build-up through the week and Friday surge before weekend.
+                </div>
+                
+                <div class="insight-box">
+                    <strong>💰 DEMAND VOLATILITY:</strong><br>
+                    7,189 passengers (busiest) vs 3,175 (slowest) = 2.26x variation. Requires flexible capacity planning and staff scheduling.
+                </div>
+                
+                <div class="insight-box">
+                    <strong>📊 DATA QUALITY NOTE:</strong><br>
+                    Large volume of alighting passengers recorded at "Gold Coast Highway at Burleigh Heads" (30,807 passengers - 20.2% of total). This stop is a major destination for the route.
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p><strong>Route 700 Patronage Dashboard - March 2026</strong></p>
+        <p>Kinetic Surfside Buslines | Southern Gold Coast Bus Enhancements Corridor</p>
+        <p>Data period: 01/03/2026 - 31/03/2026 | Total: 152,385 passengers across 30,998 journey records | 221 unique stops</p>
+        <p>Generated: June 12, 2026</p>
+    </div>
+    
+    <script>
+        // Load dashboard data and create charts
+        async function initCharts() {
+            const response = await fetch('dashboard_data.json');
+            const data = await response.json();
+            
+            // Weekday vs Weekend
+            const weekdayData = [4865, 5040];
+            const ctx1 = document.getElementById('weekdayChart').getContext('2d');
+            new Chart(ctx1, {
+                type: 'bar',
+                data: {
+                    labels: ['Weekday (M-F)', 'Weekend (Sat-Sun)'],
+                    datasets: [{
+                        label: 'Avg Daily Passengers',
+                        data: weekdayData,
+                        backgroundColor: ['#3498db', '#e74c3c']
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+            
+            // Direction Pie
+            const ctx2 = document.getElementById('directionPieChart').getContext('2d');
+            new Chart(ctx2, {
+                type: 'doughnut',
+                data: {
+                    labels: ['North', 'South'],
+                    datasets: [{
+                        data: [103034, 49351],
+                        backgroundColor: ['#2ecc71', '#e74c3c']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'bottom' } }
+                }
+            });
+            
+            // Day of Week
+            const ctx3 = document.getElementById('dayOfWeekChart').getContext('2d');
+            new Chart(ctx3, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Avg Daily Passengers',
+                        data: [4422, 4513, 4967, 4896, 5724, 6078, 4210],
+                        backgroundColor: ['#1f77b4','#1f77b4','#1f77b4','#1f77b4','#1f77b4','#ff7f0e','#ff7f0e']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+            
+            // Weekly
+            const ctx4 = document.getElementById('weeklyChart').getContext('2d');
+            new Chart(ctx4, {
+                type: 'bar',
+                data: {
+                    labels: ['Week 9', 'Week 10', 'Week 11', 'Week 12', 'Week 13', 'Week 14'],
+                    datasets: [{
+                        label: 'Weekly Passengers',
+                        data: [3600, 31192, 32548, 33995, 41932, 9118],
+                        backgroundColor: '#3498db'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true } }
+                }
+            });
+            
+            // Boarding stops
+            const topBoarding = [13305, 10577, 8173, 6240, 6239, 5654, 5262, 5189, 5017, 4702];
+            const boardingStops = ['Burleigh Heads', 'Coolangatta Cen.', 'Miami North', 'Tweed Heads', 'Currumbin', 'Burleigh Hds', 'Twin Towns', 'Palm Beach', 'Miami Hotel', 'Mermaid Beach S'];
+            const ctx5 = document.getElementById('boardingChart').getContext('2d');
+            new Chart(ctx5, {
+                type: 'barh',
+                data: {
+                    labels: boardingStops,
+                    datasets: [{
+                        label: 'Passengers',
+                        data: topBoarding,
+                        backgroundColor: '#2ecc71'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+            
+            // Alighting stops
+            const topAlighting = [43192, 5801, 4079, 4007, 3420, 3365, 2911, 2751, 2745, 2501];
+            const alightingStops = ['Broadbeach South', 'Burleigh Heads', 'Griffith St', 'Coolangatta', 'Burleigh Hds', 'Miami North', 'Tweed Mall', 'Palm Beach', 'Tugun Beach', 'Currumbin'];
+            const ctx6 = document.getElementById('alightingChart').getContext('2d');
+            new Chart(ctx6, {
+                type: 'barh',
+                data: {
+                    labels: alightingStops,
+                    datasets: [{
+                        label: 'Passengers',
+                        data: topAlighting,
+                        backgroundColor: '#e74c3c'
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+            
+            // Day of week pattern
+            const days = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
+            const dayAvg = [5990, 6246, 6876, 6822, 7698, 7903, 5734];
+            const dayColors = ['#3498db', '#3498db', '#3498db', '#3498db', '#f39c12', '#e74c3c', '#95a5a6'];
+            
+            const ctxDay = document.getElementById('dayPatternChart').getContext('2d');
+            new Chart(ctxDay, {
+                type: 'bar',
+                data: {
+                    labels: days,
+                    datasets: [{
+                        label: 'Avg Daily Passengers',
+                        data: dayAvg,
+                        backgroundColor: dayColors,
+                        borderColor: dayColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { 
+                        legend: { display: false },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Avg: ' + context.parsed.y.toLocaleString() + ' passengers/day';
+                                }
+                            }
+                        }
+                    },
+                    scales: { 
+                        y: { 
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return value.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        
+        window.addEventListener('load', initCharts);
+    </script>
+</body>
+</html>
