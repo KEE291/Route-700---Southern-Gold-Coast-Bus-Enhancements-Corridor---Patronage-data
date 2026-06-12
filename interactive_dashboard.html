@@ -511,7 +511,8 @@
 
         // Initialize dashboard
         async function initDashboard() {
-            const response = await fetch('dashboard_data.json');
+            const response = await fetch('./dashboard_data.json');
+
             const data = await response.json();
             
             if (data && data.daily_data) {
@@ -628,7 +629,7 @@
             
             const ctxBoarding = document.getElementById('boardingChart').getContext('2d');
             new Chart(ctxBoarding, {
-                type: 'barh',
+                type: 'horizontalBar',
                 data: {
                     labels: boardingStops,
                     datasets: [{
@@ -651,7 +652,7 @@
             
             const ctxAlighting = document.getElementById('alightingChart').getContext('2d');
             new Chart(ctxAlighting, {
-                type: 'barh',
+                type: 'horizontalBar',
                 data: {
                     labels: alightingStops,
                     datasets: [{
@@ -725,7 +726,8 @@
             map.setView([-28.1, 153.45], 11);
         }
 
-        window.addEventListener('load', initDashboard);
+ window.addEventListener('load', initDashboard);
+
     </script>
 </body>
 </html>
